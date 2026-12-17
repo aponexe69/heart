@@ -1,68 +1,303 @@
-<title>I love you Jerin</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="An animated ASCII-art love letter. Falling characters decode the words I love you Jerin, stream into a glowing 3D-shaded heart that beats, and the phrase is typed out in 30 languages, each ending with the name Jerin. Pink text-mode animation on a dark screen, with play, pause and scrub controls. Similar to a Matrix rain or terminal heart animation.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=JetBrains+Mono:wght@400;700&display=swap">
-<style>
-/* Layout: one centred 720x704 character screen, a slim control row under it, dark single-theme stage. */
-:root{
-  --bg:#0a0309;
-  --panel:#150810;
-  --line:#3a1627;
-  --fg:#ffe3f0;
-  --muted:#c58aa6;
-  --accent:#ff4f9a;
-  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:auto}
-body{
-  background:var(--bg);color:var(--fg);font-family:var(--font-ui);
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:24px 32px;
-  min-height:100vh;display:flex;justify-content:center;
-}
-main{width:100%;max-width:720px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.screen{
-  position:relative;width:100%;aspect-ratio:720/704;background:#000;
-  border:1px solid var(--line);border-radius:6px;overflow:hidden;
-  box-shadow:0 0 60px rgba(255,79,154,.12);
-}
-canvas{display:block;width:100%;height:100%;cursor:pointer}
-.loading{position:absolute;inset:0;display:grid;place-items:center;font:400 13px var(--font-mono);color:var(--muted);letter-spacing:.08em}
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-button{
-  font:700 13px var(--font-mono);letter-spacing:.04em;color:var(--fg);background:var(--panel);
-  border:1px solid var(--line);border-radius:4px;padding:9px 14px;cursor:pointer;
-}
-button:hover{border-color:var(--accent)}
-button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button.main{background:var(--accent);border-color:var(--accent);color:#1a0511}
-.scrub{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px}
-input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
-.clock{font:400 13px var(--font-mono);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{font:400 12px/1.5 var(--font-mono);color:var(--muted)}
-h1{margin:0;font:800 20px/1.2 var(--font-ui);letter-spacing:-.01em;text-wrap:balance}
-</style>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0610">
+  <meta name="description" content="A glowing animated heart and a love note for Jerin, expressed in 30 languages.">
+  <title>I love you, Jerin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0610;
+      --panel: rgba(25, 11, 25, .88);
+      --panel-soft: rgba(255, 255, 255, .035);
+      --line: rgba(255, 125, 183, .18);
+      --fg: #fff0f6;
+      --muted: #c9a4b8;
+      --accent: #ff69aa;
+      --accent-strong: #ff3f91;
+      --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(18px, 4vw, 42px) max(16px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+      color: var(--fg);
+      font-family: var(--font-ui);
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(150, 35, 100, .28), transparent 52%),
+        radial-gradient(ellipse at 8% 65%, rgba(91, 22, 73, .15), transparent 40%),
+        var(--bg);
+    }
+    main {
+      width: min(100%, 820px);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 0 auto;
+    }
+    .hero { text-align: center; padding: 2px 10px 4px; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--accent);
+      font: 700 10px/1.4 var(--font-mono);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5.5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 28px rgba(255, 75, 154, .3);
+    }
+    .subtitle {
+      max-width: 560px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: clamp(13px, 2vw, 15px);
+      line-height: 1.65;
+    }
+    .screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 720 / 704;
+      overflow: hidden;
+      background: #020102;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 18px 70px rgba(0, 0, 0, .42), 0 0 55px rgba(255, 79, 154, .11);
+      isolation: isolate;
+    }
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow: inset 0 0 38px rgba(255, 80, 155, .045);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: var(--muted);
+      font: 400 12px var(--font-mono);
+      letter-spacing: .12em;
+      text-align: center;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    }
+    .button-group { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    button {
+      min-height: 40px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--fg);
+      background: var(--panel-soft);
+      font: 600 12px var(--font-ui);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    button:hover { border-color: var(--accent); background: rgba(255, 105, 170, .09); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible, input[type="range"]:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    button.main {
+      color: #260817;
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #ff8abd, var(--accent-strong));
+      font-weight: 800;
+    }
+    button.main:hover { background: linear-gradient(135deg, #ffa0cb, #ff5ba1); }
+    .scrub { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .scrub label { color: var(--muted); font: 500 11px var(--font-mono); white-space: nowrap; }
+    input[type="range"] { flex: 1; min-width: 40px; accent-color: var(--accent); cursor: pointer; }
+    .clock { color: var(--accent); font: 500 11px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .note {
+      margin: -5px 2px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .translations {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .translations summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 18px;
+      color: var(--fg);
+      cursor: pointer;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .translations summary::-webkit-details-marker { display: none; }
+    .translations summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--accent);
+      font: 500 22px/1 var(--font-mono);
+    }
+    .translations[open] summary::after { content: "−"; }
+    .summary-meta { color: var(--muted); font-size: 11px; font-weight: 400; text-align: right; }
+    .translation-intro {
+      margin: 0;
+      padding: 0 18px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .translation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 10px;
+      padding: 0 14px 16px;
+    }
+    .translation-card {
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 125, 183, .12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .025);
+    }
+    .translation-card h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .translation-native {
+      margin: 0;
+      color: var(--fg);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      unicode-bidi: plaintext;
+    }
+    .translation-reading {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font: 400 10px/1.5 var(--font-mono);
+      overflow-wrap: anywhere;
+    }
+    .status {
+      min-height: 16px;
+      margin: -8px 2px 0;
+      color: var(--accent);
+      font-size: 11px;
+      text-align: center;
+    }
+    .footer-note {
+      margin: 0;
+      color: #8e6c80;
+      font: 400 10px/1.5 var(--font-mono);
+      text-align: center;
+      letter-spacing: .04em;
+    }
+    @media (max-width: 520px) {
+      body { padding-top: 20px; }
+      main { gap: 14px; }
+      .screen { border-radius: 13px; }
+      .controls { padding: 11px; gap: 12px; }
+      .button-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .button-group button { width: 100%; padding-inline: 8px; }
+      #copyTranslations { grid-column: 1 / -1; }
+      .scrub { gap: 8px; }
+      .scrub label { display: none; }
+      .translations summary { padding: 15px; }
+      .summary-meta { max-width: 125px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
 <main>
-  <h1>I love you Jerin</h1>
-  <div class="screen">
-    <canvas id="cv" width="720" height="704" aria-label="Animated ASCII heart that reads I love you Jerin" role="img"></canvas>
-    <div class="loading" id="loading">decoding...</div>
-  </div>
-  <div class="bar">
-    <button id="play" class="main" type="button">Pause</button>
-    <button id="replay" type="button">Replay</button>
-    <div class="scrub">
-      <input id="scrub" type="range" min="0" max="23.8" step="0.01" value="0" aria-label="Seek">
-      <span class="clock" id="clock">t 00.00s</span>
+  <header class="hero">
+    <p class="eyebrow">A little love note</p>
+    <h1>I love you, <span>Jerin</span></h1>
+    <p class="subtitle">One heartfelt message, written in 30 languages and gathered into a glowing, beating heart.</p>
+  </header>
+
+  <section class="screen" aria-label="Animated love-heart artwork">
+    <canvas id="cv" width="720" height="704" aria-label="Animated ASCII heart. Press Enter or Space to pause or play." aria-describedby="canvas-help" role="button" tabindex="0"></canvas>
+    <div class="loading" id="loading" role="status">PREPARING YOUR LOVE NOTE…</div>
+  </section>
+
+  <section class="controls" aria-label="Animation controls">
+    <div class="button-group">
+      <button id="play" class="main" type="button" aria-pressed="true">Pause</button>
+      <button id="replay" type="button">Replay</button>
+      <button id="copyTranslations" type="button">Copy all 30 translations</button>
     </div>
-  </div>
-  <p class="note">Every pixel here is a text character: 120 columns by 64 rows, 7,680 cells. Tap the screen to pause.</p>
+    <div class="scrub">
+      <label for="scrub">Timeline</label>
+      <input id="scrub" type="range" min="0" max="23.8" step="0.01" value="0" aria-label="Animation timeline">
+      <span class="clock" id="clock">00:00.00 / 00:23.80</span>
+    </div>
+  </section>
+  <p class="note" id="canvas-help">Tap or click the heart to pause or play. You can also use the Space or Enter key when the heart is focused.</p>
+
+  <details class="translations">
+    <summary>
+      <span>Explore all 30 translations</span>
+      <span class="summary-meta">Native writing and reading guides</span>
+    </summary>
+    <p class="translation-intro">Each card shows the message in its written form. For languages that use a different script, a simple reading guide is included too.</p>
+    <div class="translation-grid" id="translationList"></div>
+  </details>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="footer-note">MADE WITH LOVE FOR JERIN</p>
 </main>
+
 
 <script>
 (function(){
@@ -88,8 +323,100 @@ function lownoise(h,w,gh,gw,seed){
   return o;
 }
 
+var TRANSLATIONS = [
+  {language:"Catalan", animation:"T'estimo", display:"T'estimo, Jerin"},
+  {language:"Basque", animation:"Maite zaitut", display:"Maite zaitut, Jerin"},
+  {language:"Afrikaans", animation:"Ek is lief vir jou", display:"Ek is lief vir jou, Jerin"},
+  {language:"Turkish", animation:"Seni seviyorum", display:"Seni seviyorum, Jerin"},
+  {language:"Filipino", animation:"Mahal kita", display:"Mahal kita, Jerin"},
+  {language:"German", animation:"Ich liebe dich", display:"Ich liebe dich, Jerin"},
+  {language:"Spanish", animation:"Te amo", display:"Te amo, Jerin"},
+  {language:"French", animation:"Je t'aime", display:"Je t'aime, Jerin"},
+  {language:"Italian", animation:"Ti amo", display:"Ti amo, Jerin"},
+  {language:"Icelandic", animation:"Eg elska thig", display:"Ég elska þig, Jerin"},
+  {language:"Chinese (Mandarin)", animation:"Wo ai ni", display:"我爱你，Jerin", reading:"Wǒ ài nǐ, Jerin"},
+  {language:"Korean", animation:"Saranghae", display:"사랑해, Jerin", reading:"Saranghae, Jerin"},
+  {language:"Arabic", animation:"Uhibbuk ya", display:"أحبك يا جيرين", reading:"Uhibbuk ya Jerin"},
+  {language:"Bengali", animation:"Ami tomake bhalobashi", display:"আমি তোমাকে ভালোবাসি, Jerin", reading:"Ami tomake bhalobashi, Jerin"},
+  {language:"Persian", animation:"Dooset daram", display:"دوستت دارم، Jerin", reading:"Dooset daram, Jerin"},
+  {language:"Lithuanian", animation:"As tave myliu", display:"Aš tave myliu, Jerin"},
+  {language:"Esperanto", animation:"Mi amas vin", display:"Mi amas vin, Jerin"},
+  {language:"Albanian", animation:"Te dua", display:"Të dua, Jerin"},
+  {language:"Portuguese (Brazil)", animation:"Eu te amo", display:"Eu te amo, Jerin"},
+  {language:"Czech", animation:"Miluji te", display:"Miluji tě, Jerin"},
+  {language:"Romanian", animation:"Te iubesc", display:"Te iubesc, Jerin"},
+  {language:"Greek", animation:"S'agapo", display:"Σ' αγαπώ, Jerin"},
+  {language:"Hawaiian", animation:"Aloha au ia oe", display:"Aloha au iā ʻoe, Jerin"},
+  {language:"Georgian", animation:"Mikvarkhar", display:"მიყვარხარ, Jerin", reading:"Mikvarkhar, Jerin"},
+  {language:"Polish", animation:"Kocham cie", display:"Kocham cię, Jerin"},
+  {language:"Latvian", animation:"Es tevi milu", display:"Es tevi mīlu, Jerin"},
+  {language:"Norwegian", animation:"Jeg elsker deg", display:"Jeg elsker deg, Jerin"},
+  {language:"Irish", animation:"Ta gra agam duit", display:"Tá grá agam duit, Jerin"},
+  {language:"English", animation:"I love you", display:"I love you, Jerin"},
+  {language:"Russian", animation:"Ya tebya lyublyu", display:"Я тебя люблю, Jerin", reading:"Ya tebya lyublyu, Jerin"}
+];
+
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var MONO='"DejaVu Sans Mono","JetBrains Mono",Menlo,Consolas,monospace';
+
+/* ---------- accessible translation list and copy action ---------- */
+var translationList=document.getElementById('translationList');
+var statusEl=document.getElementById('status');
+var copyButton=document.getElementById('copyTranslations');
+function buildTranslationList(){
+  TRANSLATIONS.forEach(function(item,index){
+    var card=document.createElement('article');
+    card.className='translation-card';
+    var heading=document.createElement('h3');
+    heading.textContent=(index+1)+'. '+item.language;
+    var phrase=document.createElement('p');
+    phrase.className='translation-native';
+    phrase.textContent=item.display;
+    phrase.dir='auto';
+    card.appendChild(heading);
+    card.appendChild(phrase);
+    if(item.reading){
+      var reading=document.createElement('p');
+      reading.className='translation-reading';
+      reading.textContent='Reading: '+item.reading;
+      card.appendChild(reading);
+    }
+    translationList.appendChild(card);
+  });
+}
+function copyFallback(text){
+  var area=document.createElement('textarea');
+  area.value=text;
+  area.setAttribute('readonly','');
+  area.style.position='fixed';
+  area.style.opacity='0';
+  document.body.appendChild(area);
+  area.select();
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(area);
+  return ok;
+}
+function copyAllTranslations(){
+  var text=TRANSLATIONS.map(function(item,index){
+    return (index+1)+'. '+item.language+': '+item.display+(item.reading?' ('+item.reading+')':'');
+  }).join('\n');
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      statusEl.textContent='All 30 translations copied.';
+    }).catch(function(){
+      statusEl.textContent=copyFallback(text)?'All 30 translations copied.':'Copy was unavailable in this browser.';
+    });
+  }else{
+    statusEl.textContent=copyFallback(text)?'All 30 translations copied.':'Copy was unavailable in this browser.';
+  }
+}
+buildTranslationList();
+copyButton.addEventListener('click',copyAllTranslations);
+if(!ctx){
+  document.getElementById('loading').textContent='This browser could not start the animation. Please try a modern browser.';
+  return;
+}
 
 function init(){
 /* ---------- heart geometry at half resolution ---------- */
@@ -206,7 +533,7 @@ function textCov(lines,size,baseY,gap,only){
   }
   return o;
 }
-var LINES=['I love','you',NAME];
+var LINES=['I love','you,',NAME];
 var cov_in=textCov(LINES,150,250,150);
 var cov_ce=textCov(LINES,76,292,80);
 var covJ_ce=textCov(LINES,76,292,80,2);
@@ -294,11 +621,8 @@ function particleCells(t){
   return pacc;
 }
 
-/* ---------- words: I love you in 30 languages, each ending with the name ---------- */
-var LANGS=["T'estimo",'Maite zaitut','Ek is lief vir jou','Seni seviyorum','Mahal kita','Ich liebe dich','Te amo',"Je t'aime",
- 'Ti amo','Eg elska thig','Wo ai ni','Saranghae','Ana behebak','Ami tomake bhalobashi','Dooset daram','As tave myliu',
- 'Mi amas vin','Te dua','Eu te amo','Miluji te','Te iubesc',"S'agapo",'Aloha au ia oe','Mikvarkhar','Kocham cie',
- 'Es tevi milu','Jeg elsker deg','Ta gra agam duit','I love you','Ya tebya lyublyu'];
+/* ---------- verified love-note translations in 30 languages ---------- */
+var LANGS = TRANSLATIONS.map(function(item){ return item.animation; });
 var CW2=2*CW,CH2=2*CH;
 var wcv=document.createElement('canvas'),wctx=wcv.getContext('2d',{willReadFrequently:true});
 function spriteOf(s){
@@ -328,7 +652,7 @@ function place(s,r,c0){
   for(var rr=r;rr<r+2;rr++)for(var cc=c0;cc<c0+n2;cc++)occ[rr*C+cc]=1;
   words.push({s:s,n:s.length,r:r,c0:c0,spr:spriteOf(s),jfrom:s.length-NAME.length,col:WCOL[Math.floor(rs()*4)],ph:rs()*6.28});
 }
-var ord=[];for(i=0;i<90;i++)ord.push(LANGS[i%30]+' '+NAME);
+var ord=[];for(i=0;i<LANGS.length*3;i++)ord.push(LANGS[i%LANGS.length]+' '+NAME);
 ord.sort(function(a,b){return b.length-a.length;});
 ord.forEach(function(s){
   var n2=2*s.length;if(C-n2-2<=2)return;
@@ -338,7 +662,7 @@ ord.forEach(function(s){
     place(s,r,c0);break;
   }
 });
-var rest=[];for(i=0;i<60;i++)rest.push(LANGS[i%30]+' '+NAME);
+var rest=[];for(i=0;i<LANGS.length*2;i++)rest.push(LANGS[i%LANGS.length]+' '+NAME);
 rest.sort(function(a,b){return a.length-b.length;});
 for(var ri=0;ri<rest.length;ri++){
   if(words.length>=60)break;
@@ -568,31 +892,69 @@ return render;
 var elPlay=document.getElementById('play'),elReplay=document.getElementById('replay'),elScrub=document.getElementById('scrub'),elClock=document.getElementById('clock'),elLoad=document.getElementById('loading');
 var render=null,t=0,playing=true,last=0,reduce=false,END=DUR+1.2;
 try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-function pad(n){return(n<10?'0':'')+n.toFixed(2);}
-function draw(){render(Math.min(t,DUR));elScrub.value=Math.min(t,DUR);elClock.textContent='t '+pad(Math.min(t,DUR))+'s';}
-function setPlaying(p){playing=p;elPlay.textContent=p?'Pause':'Play';}
+function formatTime(value){
+  var mins=Math.floor(value/60),secs=value-mins*60;
+  return (mins<10?'0':'')+mins+':'+(secs<10?'0':'')+secs.toFixed(2);
+}
+function draw(){
+  if(!render)return;
+  var shown=Math.min(t,DUR);
+  render(shown);
+  elScrub.value=shown;
+  elClock.textContent=formatTime(shown)+' / '+formatTime(DUR);
+  elScrub.setAttribute('aria-valuetext',formatTime(shown)+' of '+formatTime(DUR));
+}
+function setPlaying(p){
+  playing=!!p;
+  elPlay.textContent=playing?'Pause':'Play';
+  elPlay.setAttribute('aria-pressed',playing?'true':'false');
+  cv.setAttribute('aria-label','Animated ASCII heart. '+(playing?'Press Enter or Space to pause.':'Press Enter or Space to play.'));
+}
+function togglePlayback(){setPlaying(!playing);}
 function tick(now){
   if(render){
-    var dt=last?(now-last)/1000:0;last=now;
-    if(playing){t+=Math.min(dt,.1);if(t>END)t=0;draw();}
+    var dt=last?(now-last)/1000:0;
+    last=now;
+    if(playing&&!document.hidden){
+      t+=Math.min(dt,.1);
+      if(t>END)t=0;
+      draw();
+    }
   }
   requestAnimationFrame(tick);
 }
-elPlay.addEventListener('click',function(){setPlaying(!playing);});
-cv.addEventListener('click',function(){setPlaying(!playing);});
-elReplay.addEventListener('click',function(){t=0;setPlaying(true);if(render)draw();});
-elScrub.addEventListener('input',function(){t=parseFloat(elScrub.value);setPlaying(false);if(render)draw();});
+elPlay.addEventListener('click',togglePlayback);
+cv.addEventListener('click',togglePlayback);
+cv.addEventListener('keydown',function(event){
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePlayback();}
+});
+elReplay.addEventListener('click',function(){t=0;last=0;setPlaying(true);draw();});
+elScrub.addEventListener('input',function(){t=parseFloat(elScrub.value)||0;last=0;setPlaying(false);draw();});
+document.addEventListener('visibilitychange',function(){
+  last=0;
+  if(document.hidden)setPlaying(false);
+});
 
 var fontReady=Promise.race([
   (document.fonts&&document.fonts.load?document.fonts.load('800 100px Inter'):Promise.resolve()).catch(function(){}),
-  new Promise(function(r){setTimeout(r,2500);})
+  new Promise(function(resolve){setTimeout(resolve,2500);})
 ]);
 fontReady.then(function(){
   setTimeout(function(){
-    render=init();elLoad.hidden=true;
-    if(reduce){t=14;setPlaying(false);draw();}
-    requestAnimationFrame(tick);
+    try{
+      render=init();
+      elLoad.hidden=true;
+      if(reduce){t=14;setPlaying(false);draw();}
+      requestAnimationFrame(tick);
+    }catch(error){
+      console.error('Animation initialization failed:',error);
+      elLoad.textContent='The animation could not load. Please refresh the page or try another browser.';
+      setPlaying(false);
+    }
   },20);
 });
 })();
 </script>
+</body>
+</html>
+
